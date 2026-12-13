@@ -1,0 +1,28 @@
+# WikiBrain Next
+
+WikiBrain is a source-backed personal encyclopedia. The public edition contains approved article revisions, record-level classifications, and excerpts cleared for the public site. The private workspace contains ingest, original sources, and editorial work.
+
+## Run locally
+
+Python 3.11 or newer with SQLite and FTS5 is required. The public build has no third-party Python dependencies.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m wikibrain.public_site --release public/release.json --output dist
+python3 -m http.server 8765 --directory dist --bind 127.0.0.1
+```
+
+The private reader uses `python3 -m wikibrain.reader --state /path/to/private-archive` with `WIKIBRAIN_READER_TOKEN` supplied from the server environment. The temporary Cloud owner preview also supports running behind the owner-only gateway. GitHub Pages serves only the separately built static release.
+
+## Agent readback
+
+Give a URL-capable agent the public homepage. Its **Agent context** link and `llms.txt` lead to `agent/manifest.json`. The manifest lists revision-pinned article JSON and Markdown, linked person/event/topic manifests, and record pages with continuation. Alias resolution can return more than one identity. Person, event, and topic filters are intersected on individual records. Reported or disputed contributions remain attributed to the records that report them.
+
+## Editorial release
+
+1. Verify and archive the source files privately. Write records from the evidence, preserving unresolved accounts and separate event and report dates.
+2. Review a specific article revision and record set. Create a private approval file, using the fields in `wikibrain/project_public.py`. It selects exact packets and explicitly supplies approved public text, tags, citation labels, and optional single-line excerpts.
+3. Run `python3 -m wikibrain.project_public` against the private archive and policy. The policy holds the private pseudonym key and restricted terms. The exporter validates each excerpt against its cited source, uses cumulative excerpt limits on canonical duplicate files, and updates a private publication ledger. Preserve this ledger in backups. The deterministic scan helps flag addresses and phone numbers. Review names, aliases, abbreviated addresses, quoted material and audio/image metadata separately before approving a release.
+4. Commit only the approved projection as `public/release.json` and keep a copy in `public/snapshots/<canonical SHA-256>.json`. Preserve older approved snapshot files so historical citation links keep working. Never commit the private approval, policy, ledger, draft, database, corpus, raw locators or credentials. Actions builds and deploys the static site to GitHub Pages. A launch release intentionally contains no articles.
+
+The current TypeSafe integration requires a separately approved plan and a server-side credential. GitHub Pages has no access to either.

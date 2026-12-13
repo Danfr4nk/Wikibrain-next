@@ -1,0 +1,13 @@
+.private/
+state/
+dist/
+__pycache__/
+*.pyc
+*.sqlite*
+.env
+.env.*
+objects/
+reports/
+.portal-captures/
+venv/
+.venv/

@@ -26,6 +26,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       id-token: write
       pages: write
@@ -33,5 +34,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public URL
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 deployment_check.py "$PAGES_URL"

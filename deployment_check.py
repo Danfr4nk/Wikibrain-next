@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 
 
-def verify(base):
+def verify(base, expected=None):
     with urlopen(base, timeout=8) as response:
         html = response.read()
         if b'PUBLIC EDITION' not in html or b'Agent manifest' not in html:
@@ -18,6 +18,17 @@ def verify(base):
             raise ValueError("Agent instructions are missing")
     with urlopen(urljoin(base, "agent/manifest.json"), timeout=8) as response:
         manifest = json.load(response)
+    if expected is not None and manifest["snapshot"] != expected:
+        raise ValueError("Public edge still serves an earlier snapshot")
+    if manifest["article_count"]:
+        article = manifest["articles"][0]
+        article_url = urljoin(base, article["json"])
+        if urlsplit(article_url).netloc != urlsplit(base).netloc:
+            raise ValueError("Published article points outside the public site")
+        with urlopen(article_url, timeout=8) as response:
+            sample = json.load(response)
+        if sample["slug"] != article["slug"] or not sample["records"]:
+            raise ValueError("Published article failed readback")
     pinned_url = urljoin(base, manifest["pinned"])
     if urlsplit(pinned_url).netloc != urlsplit(base).netloc:
         raise ValueError("Pinned manifest leaves the public site")
@@ -29,11 +40,12 @@ def verify(base):
 
 def main():
     base = sys.argv[1]
+    expected = sys.argv[2] if len(sys.argv) > 2 else None
     # GitHub's edge can cache the previous build for ten minutes.
     deadline = time.monotonic() + 690
     while True:
         try:
-            snapshot = verify(base)
+            snapshot = verify(base, expected)
             print(f"Verified public homepage, agent instructions, and snapshot {snapshot}.", flush=True)
             return
         except (KeyError, ValueError, URLError, TimeoutError) as error:

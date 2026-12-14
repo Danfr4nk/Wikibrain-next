@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 from contextlib import closing
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -80,9 +81,10 @@ class Preview:
         citation_key = json.dumps([source_id, number, choice["label"], excerpt], ensure_ascii=False)
         return {"id": self.opaque("cite", citation_key), "label": choice["label"], "excerpt": excerpt}
 
-    def compile(self, plan):
+    def compile(self, plan, *, public_slugs=None):
         shape(plan, "terms articles records")
         article_rows = []
+        public_slugs = public_slugs or {}
         allowed = {}
         for spec in plan["articles"]:
             shape(spec, "entry revision title records")
@@ -92,7 +94,7 @@ class Preview:
                 if packet_id not in packets:
                     raise ValueError("Selected packet is absent from the approved article revision")
                 allowed[packet_id] = packets[packet_id]
-            article_rows.append({"slug": article["id"], "revision": article["revision"],
+            article_rows.append({"slug": public_slugs.get(article["id"], article["id"]), "revision": article["revision"],
                                  "kind": article["kind"], "title": spec["title"],
                                  "records": [self.opaque("record", key) for key in spec["records"]]})
         if set(plan["records"]) != set(allowed):
@@ -113,7 +115,7 @@ class Preview:
                   "records": packets, "terms": plan["terms"]}
         validate(result)
         content = normalize(json.dumps(result, ensure_ascii=False))
-        if any(term in content for term in self.blocked):
+        if any(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", content) for term in self.blocked):
             raise ValueError("Release overlaps the private publication blocklist")
         # Catch a complete source pasted verbatim in a prose field. Review remains
         # necessary for aliases, abbreviated addresses, and paraphrased disclosures.

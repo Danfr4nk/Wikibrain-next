@@ -1,7 +1,365 @@
 {
   "version": 1,
-  "status": "launch",
-  "articles": [],
-  "records": [],
-  "terms": []
+  "status": "published",
+  "articles": [
+    {
+      "slug": "annie-record",
+      "revision": 8608,
+      "kind": "report",
+      "title": "The Annie Record",
+      "records": [
+        "record-49d427b8e072c550b62955a8",
+        "record-b46ac6256a329ce1c546c798",
+        "record-950ad362ce70dac434dd6e14"
+      ]
+    },
+    {
+      "slug": "2015-2016-annie-relationship-start",
+      "revision": 9126,
+      "kind": "period",
+      "title": "Dan and Annie’s relationship begins",
+      "records": [
+        "record-579105e1b7c171a4e4228ce6",
+        "record-61961816fc086064f3b6040a",
+        "record-86c67a8d7e7bc5735477678b"
+      ]
+    },
+    {
+      "slug": "annie-closure-june-2026",
+      "revision": 8690,
+      "kind": "event",
+      "title": "Dan and Annie’s June 2026 break in contact",
+      "records": [
+        "record-e88839880ab865de142193e5",
+        "record-8bea5cdbebc8ba8860ca5290",
+        "record-daf2e8e0187aa9d3930e70ff"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "record-49d427b8e072c550b62955a8",
+      "title": "How the chronology was assembled",
+      "text": "The legacy chronology describes a reading of the messages in order, in small windows. Its author records events with message evidence and flags uncertain interpretations. The method was adopted after automated attempts confused dates attached to edits and prose with dates of events.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-0901bc1f7f43f3b98d345f53",
+          "label": "Legacy WikiBrain · The Annie Record · The Annie Record — a read chronology",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-b46ac6256a329ce1c546c798",
+      "title": "Coverage and gaps",
+      "text": "The legacy article counts 97,768 unique messages from November 28, 2015, through June 5, 2026. It describes dense coverage through October 2020 and again from March 2025 to June 2026. It reports only five messages from November 2020 through December 2024. The sparse interval leaves much of that period outside the chronology.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-315d1f2ec2f93d9dac33f209",
+          "label": "Legacy WikiBrain · The Annie Record · What the record actually covers",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-950ad362ce70dac434dd6e14",
+      "title": "Where the manual read stopped",
+      "text": "The reading-progress table records 18,512 messages examined through January 24, 2016, or 18.9 percent of the merged message collection. It records about 370 events by that point. The article keeps chronological events separate from the working notes on recurring patterns, unresolved leads, and corrections.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-c618d4bca41330a6307c7300",
+          "label": "Legacy WikiBrain · The Annie Record · Reading progress",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-579105e1b7c171a4e4228ce6",
+      "title": "November and December 2015",
+      "text": "The legacy chronology dates the beginning of Dan and Annie’s relationship to late November 2015. The article describes a rapid transition into frequent contact and identifies December 10 as an early spike, with 728 messages sent that day.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-f716dc776346c5345c96d6d8",
+          "label": "Legacy WikiBrain · Dan and Annie’s relationship begins · 2015-2016 Annie Relationship Start",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-61961816fc086064f3b6040a",
+      "title": "Message patterns in 2016",
+      "text": "The legacy article reports 13,954 messages from Dan and 14,395 from Annie in 2016. It describes that as their highest combined annual total and cites it as one reason for using 2016 as a baseline in later comparisons.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-0da301e304be05996c07efcd",
+          "label": "Legacy WikiBrain · Dan and Annie’s relationship begins · 2016: the statistically happiest year",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-86c67a8d7e7bc5735477678b",
+      "title": "How the legacy article interpreted the period",
+      "text": "The legacy article interprets the early period as a time of mutual engagement and uses the frequency and timing of messages as evidence. That interpretation belongs to the legacy article. The message counts record communication volume.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-c6d820ba56cb56cad96d0fa6",
+          "label": "Legacy WikiBrain · Dan and Annie’s relationship begins · Assessment",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-e88839880ab865de142193e5",
+      "title": "The exchange on June 1",
+      "text": "The legacy entry describes a group exchange followed by a short run of messages from Dan. In the entry’s reconstruction, Annie had stopped responding by the time Dan sent the sign-off.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        },
+        {
+          "term": "event-annie-june-2026-break-in-contact",
+          "role": "direct"
+        },
+        {
+          "term": "topic-breakup",
+          "role": "context"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": "2026-06-01",
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-86751aa9c712089f76136044",
+          "label": "Legacy WikiBrain · Dan and Annie’s June 2026 break in contact · What happened",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-8bea5cdbebc8ba8860ca5290",
+      "title": "Annie’s June 5 response",
+      "text": "The chronology records an apology from Annie on June 5. It then places renewed contact on July 23. The account treats those as separate events.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        },
+        {
+          "term": "event-annie-june-2026-break-in-contact",
+          "role": "direct"
+        },
+        {
+          "term": "topic-breakup",
+          "role": "context"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": "2026-06-05",
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-1a550c835a0917f2cfe11329",
+          "label": "Legacy WikiBrain · Dan and Annie’s June 2026 break in contact · The record in order",
+          "excerpt": null
+        }
+      ]
+    },
+    {
+      "id": "record-daf2e8e0187aa9d3930e70ff",
+      "title": "Attribution and later revision",
+      "text": "The legacy article corrects an earlier attribution of the sign-off to Annie and assigns it to Dan. It also revises the description of the exchange as a permanent ending after a later resumption of contact. The article records a break in contact without establishing its causes.",
+      "tags": [
+        {
+          "term": "person-annie",
+          "role": "subject"
+        },
+        {
+          "term": "person-dan-frank",
+          "role": "subject"
+        },
+        {
+          "term": "topic-relationship-chronology",
+          "role": "direct"
+        },
+        {
+          "term": "event-annie-june-2026-break-in-contact",
+          "role": "direct"
+        },
+        {
+          "term": "topic-breakup",
+          "role": "context"
+        }
+      ],
+      "coverage": "partial",
+      "event_date": null,
+      "report_date": null,
+      "citations": [
+        {
+          "id": "cite-27e1dd91c2d6239b48c90056",
+          "label": "Legacy WikiBrain · Dan and Annie’s June 2026 break in contact · Conflicts in the record",
+          "excerpt": null
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "person-annie",
+      "kind": "person",
+      "label": "Annie",
+      "aliases": []
+    },
+    {
+      "id": "person-dan-frank",
+      "kind": "person",
+      "label": "Dan Frank",
+      "aliases": [
+        "Dan"
+      ]
+    },
+    {
+      "id": "event-annie-june-2026-break-in-contact",
+      "kind": "event",
+      "label": "June 2026 break in contact",
+      "aliases": [
+        "June 2026 closure",
+        "June 2026 breakup"
+      ]
+    },
+    {
+      "id": "topic-breakup",
+      "kind": "topic",
+      "label": "Breakup",
+      "aliases": [
+        "Relationship ending"
+      ]
+    },
+    {
+      "id": "topic-relationship-chronology",
+      "kind": "topic",
+      "label": "Relationship chronology",
+      "aliases": []
+    }
+  ]
 }

@@ -40,4 +40,6 @@ jobs:
       - name: Verify the public URL
         env:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
-        run: python3 deployment_check.py "$PAGES_URL"
+        run: |
+          snapshot=$(python3 -c 'from pathlib import Path; from wikibrain.public_release import read; print(read(Path("public/release.json"))[1])')
+          python3 deployment_check.py "$PAGES_URL" "$snapshot"

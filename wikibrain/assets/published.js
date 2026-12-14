@@ -73,12 +73,17 @@
   }
   async function load() {
     const manifest = await json(base + "agent/manifest.json");
-    const batches = await Promise.all(manifest.record_pages.map((url) => json(url)));
-    if (batches.some((page) => page.snapshot !== manifest.snapshot)) throw new Error("Snapshot mismatch");
+    const batches = [];
+    for (let start = 0; start < manifest.record_pages.length; start += 8) {
+      const group = await Promise.all(manifest.record_pages.slice(start, start + 8).map(json));
+      if (group.some((page) => page.snapshot !== manifest.snapshot)) throw new Error("Snapshot mismatch");
+      batches.push(...group);
+    }
     return { records: [...new Map(batches.flatMap((page) => page.records).map((record) => [record.id, record])).values()],
              terms: new Map(manifest.terms.map((term) => [term.id, term])) };
   }
   function normalize(text) { return text.normalize("NFKC").toLocaleLowerCase().trim(); }
+  let limit = 40;
   function render() {
     const q = normalize(form.elements.q.value);
     const chosen = ["person", "event", "topic"].map((name) => form.elements[name].value).filter(Boolean);
@@ -97,20 +102,33 @@
     const message = document.createElement("p");
     message.textContent = records.length ? records.length + " distinct published records" : "No matching records in this published snapshot.";
     const rows = document.createElement("ol");
-    for (const record of records) {
+    for (const record of records.slice(0, limit)) {
       const item = document.createElement("li");
       const heading = document.createElement("a");
       heading.textContent = record.title;
       heading.href = record.entries[0].url;
       const explanation = document.createElement("p");
-      explanation.textContent = record.text;
+      explanation.textContent = record.text.length > 420 ? record.text.slice(0, 420) + "…" : record.text;
       item.append(heading, explanation);
       rows.append(item);
     }
     output.replaceChildren(message, rows);
+    if (records.length > limit) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "button secondary";
+      more.textContent = "Show more results";
+      more.addEventListener("click", () => {
+        limit += 40;
+        render();
+        output.querySelector("li:nth-child(" + (limit - 39) + ") a")?.focus();
+      });
+      output.append(more);
+    }
   }
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    limit = 40;
     const params = new URLSearchParams();
     for (const name of fields) if (form.elements[name].value) params.set(name, form.elements[name].value);
     history.replaceState({}, "", location.pathname + (params.size ? "?" + params.toString() : ""));

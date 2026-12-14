@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 
-from .classification import query, term_directory
+from .classification import term_directory
 from .public_release import read
 
 ASSETS = Path(__file__).with_name("assets")
@@ -76,9 +76,9 @@ aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">â˜
     def page(self, path, title, body, active):
         self.write(path + "index.html", self.shell(title, body, active))
 
-    def article_cards(self):
+    def article_cards(self, limit=None):
         cards = []
-        for article in self.articles.values():
+        for article in list(self.articles.values())[:limit]:
             record = self.records[article["records"][0]]
             preview = record["text"][:170]
             cards.append(
@@ -106,9 +106,12 @@ aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">â˜
 <img src="{self.url("assets/art/cold-white.png")}" alt="SNOB SQUAD Cold White cover" width="1254" height="1254" fetchpriority="high">
 <span class="hero-orbit" aria-hidden="true"></span><span class="hero-orbit orbit-two" aria-hidden="true"></span>
 <span class="hero-art-link">Artwork â†’</span></a></section>"""
-        entries = f'<section class="section"><h2>Published articles</h2><div class="entry-grid">{self.article_cards()}</div></section>'
-        self.page("", "Overview", hero + f'<div class="metrics compact">{metrics}</div>' + entries, "")
-        self.page("entries/", "All entries", '<header class="page-header"><div><h1>All entries</h1></div></header>' + entries, "entries/")
+        preview = f'<section class="section"><h2>Published articles</h2><div class="entry-grid">{self.article_cards(12)}</div>'
+        if len(self.articles) > 12:
+            preview += f'<p><a class="button secondary" href="{self.url("entries/")}">Browse all {len(self.articles):,} articles</a></p>'
+        self.page("", "Overview", hero + f'<div class="metrics compact">{metrics}</div>' + preview + '</section>', "")
+        catalog = f'<section class="section entry-grid">{self.article_cards()}</section>'
+        self.page("entries/", "All entries", '<header class="page-header"><div><h1>All entries</h1></div></header>' + catalog, "entries/")
 
     def archive_pages(self, prefix="entries/"):
         for article in self.articles.values():
@@ -184,23 +187,26 @@ aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">â˜
             self.json(path + f"records/{record['id']}.json", self.record_page(record))
 
         taxonomy = []
+        all_records = sorted(self.records.values(), key=lambda r: (r["event_date"] or r["report_date"] or "", r["id"]))
+        postings = defaultdict(dict)
+        for record in all_records:
+            for tag in record["tags"]:
+                postings[tag["term"]].setdefault(record["id"], []).append(tag["role"])
         for term in self.terms.values():
-            matched = query(self.records.values(), [(term["id"], [])])
+            matched = postings[term["id"]]
             manifest = self.url(path + f"terms/{term['id']}.json")
             taxonomy.append({**term, "manifest": manifest})
             groups = defaultdict(list)
-            for record in matched:
-                roles = [tag["role"] for tag in record["tags"] if tag["term"] == term["id"]]
+            for record_id, roles in matched.items():
                 membership = "candidate" if all(role == "candidate" for role in roles) else (
                     "related" if all(role in {"context", "mentioned", "candidate"} for role in roles) else "direct")
-                groups[membership].append({"id": record["id"], "roles": roles,
-                    "url": self.url(path + f"records/{record['id']}.json")})
+                groups[membership].append({"id": record_id, "roles": roles,
+                    "url": self.url(path + f"records/{record_id}.json")})
             self.json(path + f"terms/{term['id']}.json", {
                 **term, "snapshot": self.snapshot, "count": len(matched), "groups": dict(groups),
             })
 
         pages = []
-        all_records = query(self.records.values(), [])
         for n, start in enumerate(range(0, len(all_records), PAGE_SIZE), start=1):
             dest = path + f"pages/{n}.json"
             pages.append(self.url(dest))

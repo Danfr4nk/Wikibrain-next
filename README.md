@@ -42,3 +42,9 @@ python3 -m wikibrain.reader --state REVIEW
 ```
 
 The verification command rehashes every object and reads back every original nonblank article line from its migrated revision and citation. The private reader renders the copied Markdown and resolves legacy wiki links and archived images. The editorial release procedure governs public articles separately.
+
+After publication approval, `python3 -m wikibrain.legacy_public` prepares the bulk public projection.
+Supply the protected person's names and aliases in the server environment as the JSON array
+`WIKIBRAIN_BLOCKED_NAMES`. Keep the generated release and report in the private workspace
+until validation passes. The `--dry-run` flag validates the projection and writes only its
+counts and fingerprint. It does not save the article payload.

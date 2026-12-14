@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 
 from . import portal_data as data
 from .entries import citation
+from .legacy_reader import markdown_renderer
 
 NAVIGATION = (
     ("Explore", (("/", "⌂", "Overview"), ("/entries", "▤", "All entries"),
@@ -248,7 +249,7 @@ def refs_for(packet):
             [item["citation"] for item in packet["locations"]])
 
 
-def packet_block(row, packet=None, show_packet_link=True, article=False):
+def packet_block(row, packet=None, show_packet_link=True, article=False, render_markup=None):
     packet = packet or row["packet"]
     detail = packet["detail"]
     refs = "".join(f'<li>{source_link(ref)}</li>' for ref in detail["citations"])
@@ -284,8 +285,10 @@ def packet_block(row, packet=None, show_packet_link=True, article=False):
         row_attrs = (f' data-article-record data-placing="{esc(row["placement"])}"'
                      f' data-event-date="{esc(date_of(detail, "event") or "")}"'
                      f' data-report-date="{esc(date_of(detail, "report") or "")}"')
+    body = (render_markup(detail) if render_markup and detail.get("legacy") else
+            f'<p class="article-text">{esc(detail["text"])}</p>')
     return (f'<section class="packet" id="revision-{revision}"{row_attrs}><p class="metadata">{esc(times)}</p>'
-            f'<h2>{esc(heading)}</h2><p class="article-text">{esc(detail["text"])}</p>{correction}'
+            f'<h2>{esc(heading)}</h2>{body}{correction}'
             f'<details class="evidence"><summary>Sources and context <span>{len(refs_for(packet))}</span></summary>'
             f'<ul>{refs}</ul>{context}{"".join(extra)}'
             f'<p class="metadata">{esc(status)} cross-check{method} · {esc(row["placement"].title())} placement</p>'
@@ -353,7 +356,7 @@ def article_header(view, profile, actions, pinned):
             f'{side}</header>' + (f'<p class="article-verification">◌ {status}</p>' if status else ""))
 
 
-def article_body(view, profile, related):
+def article_body(view, profile, related, render_markup=None):
     history = view["history"]
     insight = view.get("editorial")
     if insight and not all(key in profile["headings"] for key in insight[2]):
@@ -396,7 +399,7 @@ def article_body(view, profile, related):
                 f'<button class="button secondary" type="button" data-collect-article="{esc(packets)}">＋ Collect article</button>'
                 '<button class="button secondary" type="button" data-focus-article aria-pressed="false">Focus reading</button></div>'
                 '<p class="article-filter-status" role="status" data-article-filter-status></p>')
-    records = "".join(packet_block(row, article=True) for row in history)
+    records = "".join(packet_block(row, article=True, render_markup=render_markup) for row in history)
     reader = (f'<div class="article-layout"><div class="panel article-panel" data-article-text>{controls}{records}</div>{sidebar}</div>')
     peek = ('<dialog class="evidence-drawer" data-evidence-drawer aria-label="Archived source excerpt">'
             '<div class="drawer-heading"><div><p class="eyebrow">ARCHIVED SOURCE</p><h2 data-evidence-title>Source excerpt</h2></div>'
@@ -428,7 +431,7 @@ def render_entry(connection, view, tab, pinned):
     out = article_header(view, profile, actions, pinned)
     out += f'<nav aria-label="Entry views" class="tabs">{tabs}</nav>'
     if tab == "article":
-        out += article_body(view, profile, related)
+        out += article_body(view, profile, related, markdown_renderer(connection, history))
     elif tab == "sources":
         refs = list(unique.values())
         sections = "".join(cited_source(ref) for ref in refs)

@@ -18,18 +18,23 @@ def install(connection, name):
     connection.executescript(Path(__file__).with_name(name + ".sql").read_text())
 
 
-def citation(connection, source_id, first, last):
+def citation(connection, source_id, first, last, *, receipts=None):
     if type(source_id) is not int or type(first) is not int or type(last) is not int or not 0 < first <= last:
         raise ValueError("Invalid source or line range")
     row = connection.execute(
-        """SELECT s.id AS source_id, s.batch_id, s.path, s.sha256, s.size, b.receipt_json
-           FROM sources s JOIN batches b ON b.batch_id=s.batch_id WHERE s.id=?""", (source_id,)
+        """SELECT id AS source_id,batch_id,path,sha256,size
+           FROM sources WHERE id=?""", (source_id,)
     ).fetchone()
     if row is None:
         raise ValueError(f"Unknown source {source_id}")
     result = dict(row)
-    receipt = json.loads(result.pop("receipt_json"))
-    file = next(item for item in receipt["files"] if item["source_id"] == source_id)
+    batch_id = row["batch_id"]
+    if receipts is None:
+        receipts = {}
+    if batch_id not in receipts:
+        receipt = connection.execute("SELECT receipt_json FROM batches WHERE batch_id=?", (batch_id,)).fetchone()
+        receipts[batch_id] = {item["source_id"]: item for item in json.loads(receipt[0])["files"]}
+    file = receipts[batch_id][source_id]
     if last > file["lines_read"]:
         raise ValueError(f"Line range outside indexed source {source_id}")
     passages = connection.execute(
@@ -44,63 +49,73 @@ def citation(connection, source_id, first, last):
 
 def populate(connection, packet):
     """Store an immutable packet and append an operation to each relevant entry."""
+    return populate_many(connection, [packet])[0]
+
+
+def populate_many(connection, packets, *, record_review=True):
+    """Commit a set of packets together and reuse their batch receipts."""
     install(connection, "entries")
+    receipts = {}
     with connection:
         connection.execute("BEGIN IMMEDIATE")
-        detail = packet["detail"]
-        if not all(isinstance(detail.get(key), str) and detail[key].strip() for key in ("id", "text")):
-            raise ValueError("Detail requires an ID and complete text")
-        if not detail["citations"]:
-            raise ValueError("Detail requires a citation")
-        resolved_detail = {**detail, "citations": [citation(connection, **ref) for ref in detail["citations"]]}
-        evidence = [
-            {**item, "citation": citation(connection, **item["citation"])}
-            for item in packet["evidence"]
-        ]
-        placements = list(packet["placements"])
-        unresolved = [p for p in placements if p["relation"] == "unresolved"]
-        concrete = [p for p in placements if p["relation"] in {"direct", "indirect"}]
-        if len(unresolved) + len(concrete) != len(placements):
-            raise ValueError("Invalid placement relation")
-        if len({p["entry_id"] for p in placements}) != len(placements):
-            raise ValueError("An entry can occur only once in a packet's placement list")
-        if packet["coverage"].get("status") != "complete" or unresolved or not concrete:
-            concrete.append({
-                "entry_id": "provisional-" + fingerprint(detail["id"]),
-                "title": "Unresolved placement for " + detail["id"],
-                "kind": "provisional",
-                "relation": "provisional",
-            })
-        windows = {
-            key: [{**item, "citation": citation(connection, **item["citation"])} for item in items]
-            for key, items in packet.get("time_windows", {}).items()
-        }
-        locations = [
-            {**item, "citation": citation(connection, **item["citation"])}
-            for item in packet.get("locations", [])
-        ]
-        body = {**packet, "detail": resolved_detail, "evidence": evidence,
-                "time_windows": windows, "locations": locations}
-        packet_id = fingerprint(body)
-        connection.execute("INSERT OR IGNORE INTO context_packets VALUES (?,?)", (packet_id, encode(body)))
-        for placement in concrete:
-            entry = placement["entry_id"]
-            if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}", entry):
-                raise ValueError("Invalid entry ID")
-            identity = (entry, placement["title"], placement["kind"])
-            connection.execute("INSERT OR IGNORE INTO entries VALUES (?,?,?)", identity)
-            existing = connection.execute("SELECT * FROM entries WHERE id=?", (entry,)).fetchone()
-            if tuple(existing) != identity:
-                raise ValueError(f"Entry identity conflicts for {entry}")
-            for alias in placement.get("aliases", []):
-                if not isinstance(alias, str) or not alias.strip():
-                    raise ValueError("Entry alias must be nonempty text")
-                connection.execute("INSERT OR IGNORE INTO entry_aliases VALUES (?,?)", (entry, alias.strip()))
-            connection.execute(
-                """INSERT OR IGNORE INTO entry_revisions(entry_id,packet_id,placement) VALUES (?,?,?)""",
-                (entry, packet_id, placement["relation"]),
-            )
-        return packet_id
+        return [_populate(connection, packet, receipts, record_review) for packet in packets]
+
+
+def _populate(connection, packet, receipts, record_review):
+    detail = packet["detail"]
+    if not all(isinstance(detail.get(key), str) and detail[key].strip() for key in ("id", "text")):
+        raise ValueError("Detail requires an ID and complete text")
+    if not detail["citations"]:
+        raise ValueError("Detail requires a citation")
+    resolved_detail = {**detail, "citations": [citation(connection, **ref, receipts=receipts) for ref in detail["citations"]]}
+    evidence = [
+        {**item, "citation": citation(connection, **item["citation"], receipts=receipts)}
+        for item in packet["evidence"]
+    ]
+    placements = list(packet["placements"])
+    unresolved = [p for p in placements if p["relation"] == "unresolved"]
+    concrete = [p for p in placements if p["relation"] in {"direct", "indirect"}]
+    if len(unresolved) + len(concrete) != len(placements):
+        raise ValueError("Invalid placement relation")
+    if len({p["entry_id"] for p in placements}) != len(placements):
+        raise ValueError("An entry can occur only once in a packet's placement list")
+    if (record_review and packet["coverage"].get("status") != "complete") or unresolved or not concrete:
+        concrete.append({
+            "entry_id": "provisional-" + fingerprint(detail["id"]),
+            "title": "Unresolved placement for " + detail["id"],
+            "kind": "provisional",
+            "relation": "provisional",
+        })
+    windows = {
+        key: [{**item, "citation": citation(connection, **item["citation"], receipts=receipts)} for item in items]
+        for key, items in packet.get("time_windows", {}).items()
+    }
+    locations = [
+        {**item, "citation": citation(connection, **item["citation"], receipts=receipts)}
+        for item in packet.get("locations", [])
+    ]
+    body = {**packet, "detail": resolved_detail, "evidence": evidence,
+            "time_windows": windows, "locations": locations}
+    packet_id = fingerprint(body)
+    connection.execute("INSERT OR IGNORE INTO context_packets VALUES (?,?)", (packet_id, encode(body)))
+    for placement in concrete:
+        entry = placement["entry_id"]
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}", entry):
+            raise ValueError("Invalid entry ID")
+        identity = (entry, placement["title"], placement["kind"])
+        connection.execute("INSERT OR IGNORE INTO entries VALUES (?,?,?)", identity)
+        existing = connection.execute("SELECT * FROM entries WHERE id=?", (entry,)).fetchone()
+        if tuple(existing) != identity:
+            raise ValueError(f"Entry identity conflicts for {entry}")
+        for alias in placement.get("aliases", []):
+            if not isinstance(alias, str) or not alias.strip():
+                raise ValueError("Entry alias must be nonempty text")
+            connection.execute("INSERT OR IGNORE INTO entry_aliases VALUES (?,?)", (entry, alias.strip()))
+        connection.execute(
+            """INSERT OR IGNORE INTO entry_revisions(entry_id,packet_id,placement) VALUES (?,?,?)""",
+            (entry, packet_id, placement["relation"]),
+        )
+    return packet_id
 
 
 def entry_view(connection, entry_id, revision=None):

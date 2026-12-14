@@ -183,3 +183,13 @@
   .mobile-record-jump select { min-height:36px; min-width:0; max-width:100%; padding:6px 8px; border-radius:5px; border:1px solid var(--line);
     background:var(--panel); color:var(--text); font:inherit; }
 }
+
+.legacy-markdown { font: 1.15rem/1.72 var(--editorial); overflow-wrap:anywhere; }
+.legacy-markdown p, .legacy-markdown ul, .legacy-markdown ol { margin: .65em 0; }
+.legacy-markdown a { text-decoration:underline; text-underline-offset:.18em; }
+.legacy-markdown pre, .legacy-page-metadata pre { overflow:auto; white-space:pre-wrap; }
+.legacy-markdown blockquote { margin: .7em 0; border-inline-start:2px solid currentColor; padding-inline:1em; }
+.legacy-markdown table { display:block; max-width:100%; overflow:auto; border-collapse:collapse; }
+.legacy-markdown th, .legacy-markdown td { border:1px solid var(--line); padding:.45em .7em; text-align:start; }
+.legacy-markdown img { max-width:100%; height:auto; border-radius:12px; }
+.legacy-section-anchor { display:block; scroll-margin-top:78px; }

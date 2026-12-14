@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 from . import explorer, portal, portal_data
 from .entries import citation, encode, entry_view, install
 from .intake import database, hash_file, object_path
+from .legacy_reader import MEDIA_TYPES
 
 
 ASSETS = {
@@ -130,17 +131,22 @@ def make_server(state, token, port=0, host="127.0.0.1", *, secure_cookie=False, 
             self.end_headers()
             self.wfile.write(raw)
 
-        def send_original(self, connection, source_id):
-            row = connection.execute("SELECT path,sha256,size FROM sources WHERE id=?", (source_id,)).fetchone()
+        def send_original(self, connection, source_id, *, inline=False):
+            row = connection.execute("SELECT path,sha256,size,source_class FROM sources WHERE id=?", (source_id,)).fetchone()
             if row is None:
                 raise ValueError("Unknown source")
             path = object_path(state, row["sha256"])
             if hash_file(path) != (row["size"], row["sha256"]):
                 raise ValueError("Source failed hash verification")
-            name = quote(Path(row["path"]).name, safe="")
+            filename = Path(row["path"])
+            mime = MEDIA_TYPES.get(filename.suffix.lower()) if inline and row["source_class"] == "legacy-asset" else None
+            if inline and not mime:
+                raise ValueError("Unknown archived image")
+            name = quote(filename.name, safe="")
             with path.open("rb") as original:
-                self.headers_for(200, "application/octet-stream", row["size"])
-                self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{name}")
+                self.headers_for(200, mime or "application/octet-stream", row["size"])
+                disposition = "inline" if mime else "attachment"
+                self.send_header("Content-Disposition", f"{disposition}; filename*=UTF-8''{name}")
                 self.end_headers()
                 shutil.copyfileobj(original, self.wfile)
 
@@ -219,6 +225,9 @@ def make_server(state, token, port=0, host="127.0.0.1", *, secure_cookie=False, 
                 with closing(database(state)) as connection:
                     if len(parts) == 3 and parts[0] == "sources" and parts[-1] == "download":
                         self.send_original(connection, int(parts[1]))
+                        return
+                    if len(parts) == 3 and parts[:2] == ["legacy", "media"]:
+                        self.send_original(connection, int(parts[2]), inline=True)
                         return
                     output = self.route(connection, path, parts, query)
             except (BrokenPipeError, ConnectionResetError):

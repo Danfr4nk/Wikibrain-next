@@ -26,3 +26,19 @@ Give a URL-capable agent the public homepage. Its **Agent context** link and `ll
 4. Commit only the approved projection as `public/release.json` and keep a copy in `public/snapshots/<canonical SHA-256>.json`. Preserve older approved snapshot files so historical citation links keep working. Never commit the private approval, policy, ledger, draft, database, corpus, raw locators or credentials. Actions builds and deploys the static site to GitHub Pages. A launch release intentionally contains no articles.
 
 The current TypeSafe integration requires a separately approved plan and a server-side credential. GitHub Pages has no access to either.
+
+## Convert an older WikiBrain snapshot
+
+Keep the retrieved Git tree, inventory, archive, and reports outside the public checkout. The inventory lists pinned commits by repository slug and the `assets_and_candidates` rows from acquisition. Each admitted row has `status: verified`, `repo`, `commit`, `path`, `git_blob`, `size`, and `sha256`. Use `failed` for unresolved acquisition errors and `excluded` for prohibited files. Store the admitted blobs by Git object ID at `OBJECTS/<first-two-hex>/<git-blob>`.
+
+Run against a private review copy of the archive. The migration preserves Markdown, front matter, citations, and attachments, and marks imported records for source-level review.
+
+```sh
+python3 -m pip install -r requirements-private.txt
+python3 -m wikibrain.legacy_migration --state REVIEW --inventory INVENTORY.json \
+  --objects OBJECTS --report RECEIPT.json
+python3 -m wikibrain.legacy_verify --state REVIEW --receipt RECEIPT.json --report VERIFICATION.json
+python3 -m wikibrain.reader --state REVIEW
+```
+
+The verification command rehashes every object and reads back every original nonblank article line from its migrated revision and citation. The private reader renders the copied Markdown and resolves legacy wiki links and archived images. The editorial release procedure governs public articles separately.

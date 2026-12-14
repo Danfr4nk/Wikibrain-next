@@ -321,9 +321,13 @@ def index_batch(state, batch_id):
             return receipt
         for row in receipt["files"]:
             source_id = row["source_id"]
-            status, text, error = extract_text(object_path(state, row["sha256"]), row["path"])
+            if receipt["scope"] == "legacy-editorial" and row["source_class"] == "legacy-asset":
+                status, text, error = "preserved_attachment", None, None
+            else:
+                status, text, error = extract_text(object_path(state, row["sha256"]), row["path"])
             line_count, passage_count = index_text(connection, source_id, text)
-            next_stage = "extract_details" if status == "text_spans_indexed" else "extract_source"
+            next_stage = ("legacy_attachment" if status == "preserved_attachment" else
+                          "extract_details" if status == "text_spans_indexed" else "extract_source")
             connection.execute("UPDATE sources SET extraction_status=? WHERE id=?", (status, source_id))
             connection.execute("UPDATE pending_work SET next_stage=? WHERE source_id=?", (next_stage, source_id))
             row.update(extraction=status, lines_read=line_count, passages_indexed=passage_count,

@@ -11,7 +11,8 @@ def entries(connection, phrase="", kind="", order="title", match_records=False):
         f"""SELECT e.*,count(r.id) AS revisions,max(r.id) AS latest,
                    (SELECT json_extract(p.document,'$.detail.text')
                     FROM entry_revisions x JOIN context_packets p ON p.id=x.packet_id
-                    WHERE x.entry_id=e.id ORDER BY x.placement!='direct', x.id LIMIT 1) AS intro
+                    WHERE x.entry_id=e.id AND COALESCE(json_extract(p.document,'$.detail.format'),'')<>'metadata'
+                    ORDER BY x.placement!='direct', x.id LIMIT 1) AS intro
             FROM entries e JOIN entry_revisions r ON e.id=r.entry_id
             WHERE (?='' OR e.kind=?) AND (
                 ?='' OR instr(lower(e.title),lower(?))>0

@@ -4,9 +4,10 @@ WikiBrain is a source-backed personal encyclopedia. The public edition contains 
 
 ## Run locally
 
-Python 3.11 or newer with SQLite and FTS5 is required. The public build has no third-party Python dependencies.
+Python 3.11 or newer with SQLite and FTS5 is required. The public article renderer uses Mistune.
 
 ```sh
+python3 -m pip install -r requirements-private.txt
 python3 -m unittest discover -s tests -v
 python3 -m wikibrain.public_site --release public/release.json --output dist
 python3 -m http.server 8765 --directory dist --bind 127.0.0.1

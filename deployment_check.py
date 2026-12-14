@@ -29,6 +29,9 @@ def verify(base, expected=None):
             sample = json.load(response)
         if sample["slug"] != article["slug"] or not sample["records"]:
             raise ValueError("Published article failed readback")
+        with urlopen(urljoin(base, "entries/" + article["slug"] + "/"), timeout=8) as response:
+            if b"data-wb-entry=" not in response.read():
+                raise ValueError("Public edge still serves the earlier article design")
     pinned_url = urljoin(base, manifest["pinned"])
     if urlsplit(pinned_url).netloc != urlsplit(base).netloc:
         raise ValueError("Pinned manifest leaves the public site")

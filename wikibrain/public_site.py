@@ -10,9 +10,11 @@ from shutil import copyfile
 
 from .classification import term_directory
 from .public_release import read
+from .public_article import ArticlePages
 
 ASSETS = Path(__file__).with_name("assets")
-SITE_ASSETS = ("portal.css", "explorer.css", "article.css", "published.js",
+SITE_ASSETS = ("portal.css", "explorer.css", "article.css", "published.js", "public-article.css", "public-article.js",
+               "art/article-atlas.webp",
                "art/cold-white.png", "art/cut-it-clean.png", "art/liquid.jpeg",
                "art/wordmark.webp", "art/roster.png", "art/stacked-wordmark.jpeg")
 PAGE_SIZE = 50
@@ -48,7 +50,7 @@ class Site:
     def json(self, path, payload):
         self.write(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
-    def shell(self, title, body, active):
+    def shell(self, title, body, active, *, article=False):
         routes = (("", "⌂", "Overview"), ("entries/", "▤", "All entries"), ("explore/", "✷", "Explore"),
                   ("agent/", "⌗", "Agent context"), ("artwork/", "✦", "Artwork"))
         nav = "".join(f'<a class="nav-link{" selected" if active == route else ""}" href="{self.url(route)}"'
@@ -56,10 +58,15 @@ class Site:
                       f'{label}</a>' for route, icon, label in routes)
         sheets = "".join(f'<link rel="stylesheet" href="{self.url("assets/" + name)}">'
                          for name in ("portal.css", "explorer.css", "article.css"))
+        if article:
+            sheets += f'<link rel="stylesheet" href="{self.url("assets/public-article.css")}">'
+            article_script = f'<script src="{self.url("assets/public-article.js")}" defer></script>'
+        else:
+            article_script = ""
         return f"""<!doctype html>
 <html lang="en" data-base="{self.base}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · WikiBrain</title>{sheets}<link rel="alternate" type="application/json" title="Agent manifest" href="{self.url("agent/manifest.json")}">
-<script src="{self.url("assets/published.js")}" defer></script></head><body>
+<script src="{self.url("assets/published.js")}" defer></script>{article_script}</head><body>
 <a class="skip" href="#main">Skip to content</a><div class="workspace">
 <aside class="sidebar" id="navigation"><a class="identity" href="{self.base}"><span class="mark" aria-hidden="true"></span>
 <span>WikiBrain<small>PUBLIC EDITION</small></span></a><nav aria-label="Main navigation">{nav}</nav>
@@ -73,8 +80,8 @@ aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">�
 <main class="main" id="main">{body}</main><footer class="footer"><span>WikiBrain</span>
 <a href="{self.url("agent/")}">Machine-readable edition</a></footer></div></div></body></html>"""
 
-    def page(self, path, title, body, active):
-        self.write(path + "index.html", self.shell(title, body, active))
+    def page(self, path, title, body, active, *, article=False):
+        self.write(path + "index.html", self.shell(title, body, active, article=article))
 
     def article_cards(self, limit=None):
         cards = []
@@ -114,32 +121,7 @@ aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">�
         self.page("entries/", "All entries", '<header class="page-header"><div><h1>All entries</h1></div></header>' + catalog, "entries/")
 
     def archive_pages(self, prefix="entries/"):
-        for article in self.articles.values():
-            body = []
-            for key in article["records"]:
-                r = self.records[key]
-                tags = " · ".join(self.terms[tag["term"]]["label"] for tag in r["tags"])
-                citations = "".join(
-                    f'<li><strong>{esc(citation["label"])}</strong>'
-                    + (f'<blockquote>{esc(citation["excerpt"])}</blockquote>' if citation["excerpt"] else "")
-                    + '</li>' for citation in r["citations"]
-                )
-                dates = " · ".join(f"{label} {r[field]}" for label, field in (("Event", "event_date"), ("Report", "report_date"))
-                                   if r[field])
-                body.append(f'<section class="packet" id="{key}"><p class="metadata">{esc(dates)}</p><h2>{esc(r["title"])}</h2>'
-                            f'<p class="article-text">{esc(r["text"])}</p><p class="metadata">{esc(tags)} · '
-                            f'{esc(r["coverage"].title())} cross-check</p><details class="evidence"><summary>Published citations</summary>'
-                            f'<ul>{citations}</ul></details></section>')
-            title = article["title"]
-            permalink = f"{prefix}{article['slug']}/"
-            data_url = self.url(self.snapshot_dir + f"articles/{article['slug']}.json")
-            mast = (f'<header class="article-mast kind-{article["kind"]}"><div class="mast-copy">'
-                    f'<p class="eyebrow">{esc(article["kind"])} · Revision {article["revision"]}</p><h1>{esc(title)}</h1>'
-                    f'<div class="actions"><a class="button" href="{data_url}">Agent context →</a></div></div></header>')
-            outline = "".join(f'<li><a href="#{key}">{esc(self.records[key]["title"])}</a></li>' for key in article["records"])
-            self.page(permalink, title, mast + '<section class="section article-layout">'
-                      f'<div class="panel article-panel">{"".join(body)}</div><aside class="article-aside">'
-                      f'<div class="panel"><h2>In this article</h2><ol>{outline}</ol></div></aside></section>', "entries/")
+        ArticlePages(self, prefix).render()
 
     def features(self):
         facets = []

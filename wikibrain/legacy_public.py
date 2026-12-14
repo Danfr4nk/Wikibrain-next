@@ -257,8 +257,8 @@ def main():
     os.umask(0o077)
     names = json.loads(os.environ.get("WIKIBRAIN_BLOCKED_NAMES", "[]"))
     if (not isinstance(names, list) or not all(isinstance(name, str) and re.search(r"\w", name) for name in names)
-            or (not args.dry_run and not any(normalize(name) != "bop" for name in names))):
-        parser.error("Set WIKIBRAIN_BLOCKED_NAMES to the protected person's name and aliases")
+            or (not args.dry_run and not names)):
+        parser.error("Set WIKIBRAIN_BLOCKED_NAMES to the approved JSON list of terms to filter")
     seeds = json.loads(args.terms.read_text())["terms"] if args.terms else []
     redactor = Redactor(names)
     key_path = args.state / "publication-identifier-key"

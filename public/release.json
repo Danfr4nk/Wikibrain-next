@@ -6554,26 +6554,17 @@
     },
     {
       "slug": "emaly-minerd",
-      "revision": 6454,
+      "revision": 9744,
       "kind": "person",
       "title": "Emaly Minerd",
       "records": [
         "record-6b0fc1dbacceb18603c39fd7",
-        "record-924c07619730f4aa8f5d238c",
-        "record-4a4e66391fced4810e5320b2",
-        "record-3830151cf504adba668c7833",
         "record-f73a0551d04ed772eeb1ed64",
-        "record-8dfce59e62f2123cf780f4c1",
         "record-a2128dcd54d0a64546f1e2f8",
         "record-194b1b0c02083ab35583dda9",
-        "record-7bb7d6957583a216b3e50640",
         "record-abeb6a0525f3501d37eaa057",
         "record-c14f9b652a1658db0fa1b40a",
-        "record-ef6099c0b089fe7cdc6dd3d9",
-        "record-619532623443f2997e65942b",
-        "record-99015442eaa994c626064f60",
-        "record-4e177b14a7d656b26672a2b8",
-        "record-1a18920c7017eda74cf50e04"
+        "record-99015442eaa994c626064f60"
       ]
     },
     {
@@ -168903,667 +168894,218 @@
     {
       "id": "record-6b0fc1dbacceb18603c39fd7",
       "title": "Emaly Minerd",
-      "text": "Emaly Minerd was a relationship that ran in three separate bursts across more\nthan two years — a five-month intensive chapter in late 2018 / early 2019\n(613 messages, `+172****5006`), a brief and ugly August 2019 revival, and a\nSeptember 2020 Facebook coda — all of it orbiting the same axis: a drug-\nsourcing contact who tried, repeatedly, to become a real friend, and who\nDan repeatedly pulled back toward \"sex or nothing.\" It is one of the most\nemotionally dense threads in the corpus outside the primary relationships,\nand it is also one of the clearest outside-view mirrors of Dan's own stated\ntrajectory: Emaly ends the January 2019 fight by telling him, plainly, \"you'll\nprobably be dead in the next 15 years... living the dream\" — a warning that\nlands because she is not wrong about the shape of his life, only about the\ntimeline.",
+      "text": "Emaly Minerd and Dan Frank knew each other in school and were back in contact by September 2018. The surviving records are most extensive from autumn 2018 through January 2019, when they discussed what they wanted from the friendship. There is a shorter set of records from August 2019 and a Messenger exchange about a planned visit in September 2020.",
+      "event_date": null,
+      "report_date": null,
       "tags": [
         {
           "term": "person-emaly-minerd",
           "role": "subject"
         },
         {
-          "term": "person-the-unnamed-man",
-          "role": "mentioned"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
           "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
           "role": "context"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-08fe2f47d2d52a27d971612c",
-          "label": "Legacy WikiBrain article · section 1",
+          "id": "cite-516d3d9711a4502ff6d6f3f2",
+          "label": "Apple Messages corpus, September 2018 to August 2019",
           "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-924c07619730f4aa8f5d238c",
-      "title": "Who she was",
-      "text": "Emaly managed a cell phone store, had a chronic illness requiring periodic\ntransfusions (framed elsewhere in the corpus as narcolepsy-adjacent), and was\nthree years into a relationship with a boyfriend, Derek, that she described as\nloving but strained — both of them, by her account, wanting things from the\nrelationship the other couldn't provide. She had written a book she was proud\nof (referred to in the January 2019 fight as \"stamp notes,\" self-published,\nprinted on an HP Officejet, and the subject of an attempted publishing deal\nthat fell through after a legal threat: \"I tried to get it published, I was\nthreatened to get sued [over the] funding\"). She had a son she described as\n\"actually a genius... he has a drug problem\" — the one piece of her own life\nthat let her see Dan's clearly. The two apparently attended the same high\nschool and may have crossed paths years earlier (\"wish you would have said\nthat to me in '05 or '06\"). She is from the Uniontown area and, like Dan,\nhad not left it for long.",
-      "tags": [
-        {
-          "term": "person-emaly-minerd",
-          "role": "subject"
         },
         {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-1506f758d3b7c25a6966538b",
-          "label": "Legacy WikiBrain article · section 2",
-          "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-4a4e66391fced4810e5320b2",
-      "title": "Chapter 1 — the five-month arc (September 2018 – January 2019)",
-      "text": "Private details were removed from this section.",
-      "tags": [
-        {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-36709f1b5081bdc5bf637f89",
-          "label": "Legacy WikiBrain article · section 3",
-          "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-3830151cf504adba668c7833",
-      "title": "Transactional opening",
-      "text": "The relationship opens purely transactional: Emaly buying Adderall, Xanax,\nkratom, and occasionally cocaine from Dan, negotiating prices, complaining\nabout a dealer named Kevin Santore who wasted her time repeatedly. The first\ncorpus trace of money movement is a Cash App note from October 26, 2018 —\n\"Emaly Minerd just accepted the $50 payment you sent today\" — and she is\nalready a node in his referral economy: the next day he texts Annie \"Lololol\nshout out Emaly with the callback\" and, tellingly, \"What would one Emaly need\na tool built for a real ass man for\" — the arrangement's mechanics surfacing\nin real time.",
-      "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
-        },
-        {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-179ed627149a43234d0176d1",
-          "label": "Legacy WikiBrain article · section 4",
+          "id": "cite-be4c07bfce23fbbdb9d118a1",
+          "label": "Facebook Messenger export, September 21, 2020",
           "excerpt": null
         }
       ]
     },
     {
       "id": "record-f73a0551d04ed772eeb1ed64",
-      "title": "The friendship turn",
-      "text": "Within weeks the tone shifts: long, unguarded late-night conversations,\npersonal disclosures (her illness, her relationship history, a near-breakup\nwith Derek), and mutual flattery. Emaly tells Dan he reads as \"a nice guy, and\ndare I even say sweet\" despite his own self-description as \"a 1% dirtbag\" — a\nrare moment of someone outside the inner circle taking his self-deprecation\nat face value rather than as armor. By November 3, 2018, Dan is telling Annie\n\"I'm surprised honestly that you don't feel much better after seeing my convo\nwith Emaly. Like, even when I'm trying to fuck other girls I'm talking you up\nand saying how great we are together\" — the arrangement's reassurance function\nrunning even mid-seduction.",
+      "title": "Reconnecting in 2018",
+      "text": "The earliest attributable Apple message, on September 2, 2018, is a personal note from Minerd. An Instagram export also preserves a brief exchange in late September. Their October texts range from people they knew in school and local music to practical favors and transactions. A payment notification dated October 26 records a transfer. It leaves the purpose of the payment open.",
+      "event_date": null,
+      "report_date": null,
       "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
-        },
         {
           "term": "person-emaly-minerd",
           "role": "subject"
         },
         {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-breakup",
-          "role": "direct"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
           "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
           "role": "context"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-d324c8e05c83bbf723b20705",
-          "label": "Legacy WikiBrain article · section 5",
+          "id": "cite-77550466cc2302e9268826b5",
+          "label": "Apple Messages corpus, September to November 2018",
           "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-8dfce59e62f2123cf780f4c1",
-      "title": "The in-person window and the arrangement",
-      "text": "By late November 2018 the relationship becomes in-person. Emaly meets both Dan\nand Annie together, likes Annie (\"she's definitely\none of the rare ones... I've never been able to have many friends that are\ngirls\"), and the three hang out repeatedly. She is aware of and explicitly\ndiscusses the Dan/Annie non-monogamous arrangement, asking pointed questions\nabout how it works and whether it requires Annie to keep sleeping with other\nmen for Dan to feel the way he does about her — one of the few outside voices\nin the corpus to name the arrangement's mechanics back to Dan directly. On\nNovember 28, 2018, Dan gives her the fullest retrospective account anywhere in\nthe corpus of how his then-current arrangement with Alexis\nbegan — including the detail that he'd \"initially\" offered Alexis $3,000 to be\n\"a plaything for Annie\" — while also telling Emaly the two women's actual\nconnection came together on its own. Full account at\n[Source reference] That same day\nDan tells Annie \"I MAY be able to pull the rabbit out of the hat with that girl\nEmaly. I mean I've been striking out consistently with every effort I make, but\nI'm getting closer\" — the seduction and the arrangement narration happening on\nparallel tracks.",
-      "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
         },
         {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-665a854ed58acd40d132046e",
-          "label": "Legacy WikiBrain article · section 6",
+          "id": "cite-1bcbfd36718c44a8fa3cb684",
+          "label": "Instagram message export, September 2018",
           "excerpt": null
         }
       ]
     },
     {
       "id": "record-a2128dcd54d0a64546f1e2f8",
-      "title": "The in-person window (November 27–29, 2018)",
-      "text": "The three days Emaly and Dan spend in person — almost entirely at 155 Virginia\nAvenue, the apartment Dan shares with Annie — are the emotional core of the\nwhole relationship, and the corpus preserves them in near-real time. They begin\nwith a drug drop and end with Emaly reading the room better than Dan does.\n\n**November 27 — the drop and the disclosure.** It opens as a transaction: Dan\ntexts \"Hey I just got the call that there's some adderall around... and even\nthough I'm still not approved to see you naked... I thought I'd look out for ya\"\n(emphasis his), then prices the deal as a joke — \"Ummmmm I think it comes out\nto: 2 underwear shots and 1 full frontal.\" Emaly sends the photos. He drives to\nher store, hands over the pills, and stays. In person she tells him, plainly,\nthat his self-description is wrong: \"all the things you said about you being the\nworst type of person, a 1% dirtbag... I'm not buying it at all. I'm a pretty good\npeople reader... you are a nice guy, and dare I even say sweet.\" She notes his\ndemeanor \"in person is a lot different than how I would have imagined\" and that\nhis \"confidence level fluctuates soooo much from text to in person.\" He tells\nher he remembers \"being in 8th grade and literally coming up with a plan to get\nyou to like me\" — the high-school overlap made literal: she replies \"Wish you\nwould have said that to me in '05 or '06... my heart woulda stopped for a dead\nminute,\" and notes her boyfriend Derek \"would shatter into pieces if he knew I\nsaid that.\" She reads him as a \"good vibe\" and a \"witch\" whose \"spell\" is\nworking. The visit ends with him running pills out to her car while Annie,\ninside, texts \"have fun don't forget to pull out.\"\n\n**November 28 — the arrangement, narrated.** The next day Emaly comes over\nagain and the conversation turns into the clearest outside exposition of the\nDan/Annie/Alexis structure anywhere in the corpus. She asks directly how it\nworks; Dan answers in full, including the origin line: \"Initially I offered her\n[Alexis] $3000 to be a plaything for Annie... But it worked out even better\nbecause the first time they got together they must have had some kind of\nconnection.\" He explains the engine — \"Annie is the worlds coolest girlfriend\nfor me. There's nobody I could have sex with that, as long as I'm honest and\nupfront, she would be upset about\" — and the jealousy-as-currency frame: \"this\nis all stuff we had to spell out and figure out what our rules would be... but it\nalso only works because we both are obsessed with sex. I would go nuts if I\ndidn't get to knock the bottom out at least once a day.\" Emaly, strikingly,\n*gets* it: \"You guys use the basic obstacles and struggles in relationships in\na way people could never handle... instead of trying to fight against something\nconstantly... human instinct, you guys just let nature take its course.\" She\ngives the arrangement \"some serious relationship bonus points for that kind of\ncommunication.\" It is the one moment in the corpus where an outside woman\ntreats the arrangement as a philosophy worth taking seriously rather than as a\nred flag — and Dan, for his part, tells her \"I've never ever been this honest in\na relationship before.\"\n\n**The \"vibe\" and the warning Dan misses.** That same night Emaly delivers the\nobservation that should have mattered: sitting in the apartment, she texts \"I\ndon't think your girlfriend is very fond of me, or fond of you hanging with me...\nthere's something about it that she doesn't like.\" Dan's answer is revealing of\nhis own architecture — \"I know I have a hard time being super pleasant around\nguys that she is fucking... jealousy is like a currency in our relationship... as\nlong as we both know how we feel about each other on a long term basis and\nmaintain complete honesty, the jealousy can become fun.\" He reassures her there\nis \"not any real animosity there,\" but her read was the accurate one; the\nJanuary collapse is the proof. The window also surfaces the Kevin Santore\nsaga — Emaly's four-try ordeal with a dealer who stood her up twice, sent her\nto \"the shitty projects in Brownsville,\" and wasted \"more than anything in the\nworld\" her time — which is why she keeps coming back to Dan: he is the reliable\nsource, the one who \"got people trying to sell you shit left and right like\neveryday\" while she has to \"literally hunt that kind of shit down.\"\n\n**November 29 — the high-school origin, stated outright.** The last morning of\nthe window, Emaly names the through-line of the whole relationship: \"It's\ninteresting how things turn out... I can still remember sitting in music class\nwith you, sitting in the back. When the bell rang you were the first one out.\nLike lightning. I didn't stand a chance trying to catch up.\" And: \"I never in my\nwildest dreams could have ever imagined us talking when we turned 30, sitting\nin a car doing lines.\" Dan: \"at least we aren't fucking lame... at least we\naren't fucking rubes.\" She had, the night before, been stood up by Derek\n(\"my boyfriend is an asshole and completely blew me off tonight\") — the same\npattern Dan will later enact on her in 2020, inverted.",
+      "title": "Conversations in late November",
+      "text": "In late November, Minerd told Frank that talking in person felt different from texting. She recalled sitting with him at the back of music class and being surprised that they were now spending time together. Their messages cover everyday subjects alongside close readings of how the people around them were getting along.\n\nOn November 28, Minerd asked Frank about his relationship with Annie. Frank described how an arrangement with another person began and how it had changed. The conversation is a contemporary record of what Frank told Minerd. His account of what happened and Minerd’s impressions of Annie are each attributable to the person who expressed them.",
+      "event_date": null,
+      "report_date": null,
       "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
-        },
         {
           "term": "person-emaly-minerd",
           "role": "subject"
-        },
-        {
-          "term": "person-the-unnamed-man",
-          "role": "mentioned"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
         },
         {
           "term": "topic-relationships",
           "role": "context"
         },
         {
-          "term": "topic-uniontown-era",
-          "role": "context"
+          "term": "person-annie",
+          "role": "mentioned"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-e5c16bdd3c7a4d9a03a77924",
-          "label": "Legacy WikiBrain article · section 7",
+          "id": "cite-723844e3c53be28990913cfe",
+          "label": "Apple Messages corpus, November 27–30, 2018",
+          "excerpt": null
+        },
+        {
+          "id": "cite-1d390e47f93512c0b633538d",
+          "label": "WikiBrain evidence review of the November 2018 reunion",
           "excerpt": null
         }
       ]
     },
     {
       "id": "record-194b1b0c02083ab35583dda9",
-      "title": "The refusal and the first collapse (December 2018 – January 7, 2019)",
-      "text": "On December 6, 2018, Emaly draws an explicit line: she won't be \"the kinky\npawn\" the couple needs to fulfill their relationship, tells Dan the only way\nshe seems able to stay connected to him is through sex, and says she won't do\nthat — she's put too many years into her relationship with Derek to risk it for\nsomeone who \"just wants sex.\" She offers friendship on those terms and asks\nwhether that's possible.\n\nThe answer, over the following weeks, is functionally no. A month-long silence\n(December 6 to January 7) breaks with Emaly reaching out again, saying she'd\nkept her distance out of respect for Dan and Annie but missed the friendship.\nDan's reply — reconstructed from her reaction — makes clear there's no room in\nhis life for \"friends who aren't hookups.\" She calls it out directly and sadly:\n\"Everyone needs emotional connection... you don't want to be friends with me\nbecause of how I look.\" She writes that she'd almost left Derek at one point and\nwould have told Dan if it had happened — a disclosure that goes nowhere.",
+      "title": "The friendship question",
+      "text": "On December 5–6, 2018, Minerd said she wanted to be able to talk and spend time with Frank as a friend, without joining his arrangement. She raised the question again on January 7–8, 2019. Her messages explain why she valued their conversations and why she found Frank’s terms for staying in touch limiting.\n\nOn January 27, Minerd asked whether Frank still wanted a copy of the book she referred to as *Stamp Notes* and asked for a favor as a friend. Frank rejected the request and mocked the book. Minerd defended the work she had put into it, and the discussion returned to how they had treated each other. An earlier personality profile assigned one of Frank’s comments in this exchange to Minerd. The messages document a particular disagreement and how each person described it.",
+      "event_date": null,
+      "report_date": null,
       "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
-        },
         {
           "term": "person-emaly-minerd",
           "role": "subject"
         },
         {
-          "term": "person-the-unnamed-man",
-          "role": "mentioned"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
           "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
           "role": "context"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-de4b50982ad2abf63d0ac496",
-          "label": "Legacy WikiBrain article · section 8",
+          "id": "cite-e00f19ed937554ccd68a628a",
+          "label": "Apple Messages corpus, December 5–6, 2018, and January 7–8 and 27, 2019",
           "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-7bb7d6957583a216b3e50640",
-      "title": "The January 27, 2019 fight (full reconstruction)",
-      "text": "The final exchange is the relationship's ugliest and most honest moment, and\nthe corpus preserves it almost completely from Dan's side (the export marks\nthese rows \"Sent\" with no handle, which is the known sender-side quirk — see\nthe direction-field caveat below). It is worth reconstructing in full because\nit is the clearest single document of Dan's \"sex or nothing\" filter operating\nin real time, and of Emaly refusing to accept it.\n\nIt opens gently. Emaly (9:51am): \"Hey you. I gotta question\" — she wants to\nknow if he still wants \"that copy of stamp notes,\" then, \"could you help me\nout, in a purely friendly, -no strings attached- matter lol.\" If he can't even\ntalk to her, \"it's cool.\"\n\nDan's response, at 6:55pm, is a volley of insults disguised as jokes: \"Listen\nI'm not in the habit of buying or finding drugs, giving money to, or pretending\nto want to read books about a passé uninteresting drugs like heroin for girls\nI'm not fucking.\" He pivots to an analogy — \"I flew you out for the job\ninterview, you declined the position. The position is filled and now you want\nmore free airfare?... The perks only come with the job sis\" — confirming she had\nvisited him in NYC (\"the job interview\" being a trip he'd funded) and that he\nframes the friendship itself as a deferred payment on a sexual role she'd\nrefused. Of the book: \"I'm sure it's... a very insightful... book, well for being\nself published and all.\"\n\nEmaly's reaction is measured at first, then scorching (7:46pm): \"Wow. Well, ok.\nI wasn't going to ask you for anything. I've never expected handouts... ever in\nmy life. Not even from a trust fund kid that continuously boasts about how many\nzeros are attached to his bank accounts... I hope you have enough cash in your\naccounts to buy the people you need. With the terrible character you just\nshowed me here, you're going to need it.\" And (7:54pm): \"There's literally no\nreason why you had to just insult me so badly... At least I have tried to do\nsomething with my life... the opinion of someone who has to pay people for\ncompany instead of a real connection or any substance, well... their opinion\ndoesn't matter to me.\"\n\nDan keeps joking. Late that night the fight runs for three more hours. He\nstates the rule outright (9:42pm): \"Emaly I adore sex and it's a big part of my\nlife and I don't want to date girls who aren't like way way into fucking.\"\nThen, with surreal self-awareness (10:35pm): \"I have VERY little integrity, to\nbe sure. But the one place I do have integrity in is my belief that humor is\nthe answer to all.\" He insists he was \"never insulting a book\" — \"is it really\na book if it's printed on an HP Officejet 4500 laser printer? *rimshot*.\" He\ntells her he could \"totally still turn this around if I wanted to,\" and\nhalf-seriously claims a \"big dick electromagnetic frequency\" that, if flipped,\nwould have her \"in her car\" to him.\n\nEmaly stays sharp throughout. She names the mechanism (10:18pm): \"You be a\ncomplete dick, tell me you can't talk to me when your girlfriend doesn't allow\nit. And here we are.\" Dan corrects her — \"wrong, I never said she didn't allow\nit\" — and explains the actual rule (10:19pm): \"It's not reassuring to her for an\nemotional relationship to exist, certainly without a physical one being\npresent... We don't care who each other fuck as long as they aren't falling in\nlove.\" She sees the loop (10:20pm): \"yeah I know I got that... So why are you\ntalking to me still?\" His answer (10:22pm): \"Because we both know I could\ntotally still turn this around if I wanted to.\"\n\nThen the warning. Emaly (10:39pm), after he mocks her concern for his future:\n\"You think that's impressive? Set your standards higher kid. Before you end up\nbroke, a drug addict, in jail, rehab, and alone... you'll probably be dead in the\nnext 15 years. Living the dream.\" She names another burnout case, \"Matt Caton,\"\nas a comparable cautionary example (\"all the matt catons of the world... think\nit's cool\"). Dan's reply is the most self-lucid line in the whole corpus on\nthis subject (10:35pm): \"I am a drug addict. I have been a drug addict for a\ndecade. I think it's rad... I am a scumbag junkie entitled brat.\" He closes the\nwarning with \"That 'warning' might have been applicable at age 13 for me. So\nwith all due respect, get fucked.\"\n\nThe fight ends where it began — transactional. Dan (10:45pm): \"Check your cash\napp don't spend it all in one place,\" then (10:48pm) offers to \"get rid of a\nfew bars and some adderall\" and leave them for her; when she asks why, he\nbackpedals (10:53pm): \"Oh did I say bars and adderall?... Sorry that's only for\nmy bottom bitchrs.\" She: \"I figured as much.\" And then, the collapse the whole\nfive months had been building toward (10:58pm), already having taken Xanax and\n\"shitty Coke\" that night: \"You know... I already did some Xanax and well, shitty\nCoke tonight, but anyway... what's one harmless fuck.\" Dan declines, finally\nplain (11:17pm): \"Actually I do believe all I was looking for was a 'hookup'... I\nnever said 'fuck'... This is why I'm with Annie... So goodbye and good luck.\"\n\nEmaly's warning is the line the wiki keeps returning to: not because it was\ncruel, but because it was accurate about the *shape* — the drugs, the\nisolation, the self-sabotage — while Dan was still young enough (30) that the\n\"15 years\" read as hyperbole. The corpus vindicates the shape, not the date.",
-      "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
         },
         {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "person-the-unnamed-man",
-          "role": "mentioned"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-1c5c4497f4059ee02a9b7931",
-          "label": "Legacy WikiBrain article · section 9",
+          "id": "cite-5c59a6a53720fe5da27e3249",
+          "label": "WikiBrain review of message attribution",
           "excerpt": null
         }
       ]
     },
     {
       "id": "record-abeb6a0525f3501d37eaa057",
-      "title": "Chapter 2 — the August 2019 revival (nudes and a blocked contact)",
-      "text": "Eight months later, Emaly resurfaces as a fallback supply node. On August 2,\n2019, Dan tells a friend he \"might be getting those subs from emaly tomorrow\nrather than teddy\" — she is one of two people he can source Suboxone from that\nday. That same evening a Cash App request lands: \"Emaly Minerd requested $25.\"\nShe also shares a Google Photos album with him. Two days later (August 4),\nDan's verdict on the revival is brutal and recorded to a friend, not to her:\n\"emaly sent me noodz and they were so bad that i literally didn't respond and\nblocked her lol.\" The $25 request lingers as two more Cash App reminders\n(August 6 and August 12) — he never answers them. There is no evidence of any\nreply to her on his side; the revival dies in a block. This is the cleanest\ninstance of the pattern Emaly predicted in January: when she is not a hookup,\nthere is no conversation, only a mute request and a block.",
+      "title": "August 2019 contact",
+      "text": "The Apple Messages corpus contains a direct outgoing message from Frank on August 2. A separate notification records an album share that evening. Cash App email records show a request from Minerd, later reminders, and five completed payments from Frank that evening. One payment was for the same amount as the request. The receipts do not link that payment to the request, so the request’s final status remains unresolved. On August 4, Frank told someone else he had blocked Minerd. That message records what he reported. The archive does not show when any platform setting changed.",
+      "event_date": null,
+      "report_date": null,
       "tags": [
         {
           "term": "person-emaly-minerd",
           "role": "subject"
         },
         {
-          "term": "person-teddy",
-          "role": "mentioned"
-        },
-        {
-          "term": "person-the-unnamed-man",
-          "role": "mentioned"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
           "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
           "role": "context"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-64bcc5350090bb3704048a68",
-          "label": "Legacy WikiBrain article · section 10",
+          "id": "cite-70ece0b6b49d3d636aaee787",
+          "label": "Apple Messages corpus and automated notifications, August 2–4, 2019",
+          "excerpt": null
+        },
+        {
+          "id": "cite-8c7c649a318e7cbeffa3ba4a",
+          "label": "Cash App payment receipts and reminders, August 2–12, 2019",
           "excerpt": null
         }
       ]
     },
     {
       "id": "record-c14f9b652a1658db0fa1b40a",
-      "title": "Chapter 3 — the September 2020 Facebook coda (blown off, again)",
-      "text": "The last chapter is a single evening on Facebook Messenger, September 21, 2020,\nduring the market-era window — and it is almost a parody of the relationship's\nstructure. Emaly wants to come over; Dan is out and keeps not coming back. The\nthread is a wall of her waiting:\n\n- 3:32pm: \"I think [I] got a ride\" / \"And a ride back home\"\n- 3:33pm: \"i;m not ognna be around for a litle bit\" / \"i;ll hit u when back\"\n- 3:34pm: \"Just bring the shit and meet me, I'll walk. What ya say\" — the deal\n  is the point; the visit is the excuse.\n- 3:39pm: \"Today is the worst day ever man I just got some bad news on top of\n  being yelled at all day\"\n- 4:37pm: \"I found a ride so let me know when you get back and I'll come over\"\n- 6:12pm–6:23pm: a run of \"Emaly Minerd\" / \"You missed a call from Emaly\" /\n  \"I would like to hang out tonight\" / \"You're blowing me off again\"\n- 6:41pm: \"Hey dude what's the deal\"\n- 6:55pm: \"Can u tell me what's up because it's been like 4 hours I've been\n  waiting\"\n- 7:14pm: \"You missed a call from Emaly\" / \"This is exactly why I might\n  [rethink] going anywhere with you, I thought that we had plans, you invited\n  me over now I'm irritated\"\n- 7:24pm: \"This is fucking rude\"\n- 7:38pm: \"Well, I'm not coming\" / \"Which really sucks because I've wasted my\n  entire day\"\n\nHe never responds in the captured thread. The same day, elsewhere in the\ncorpus, he tells Annie \"i'm selling some bars to emaly minerd\" — so the\nSeptember 21 non-meeting was, on his side, a drug sale he'd already moved on\nfrom, conducted over a thread where she was still waiting to be picked up. The\ncoda inverts Chapter 1: in 2018 she was the one who drew the line and he who\npushed; by 2020 he is the one who simply doesn't show up, and the \"friendship\"\nshe'd begged for in January 2019 has become a 4-hour silence she names as rude\nto no reply.",
+      "title": "September 2020 plans",
+      "text": "On September 21, 2020, Minerd said she had found a ride. Frank replied twice shortly after 3:33 p.m., saying he was out and would get in touch when he returned. Minerd sent follow-ups and tried calling. At about 7:39 p.m. she said she was no longer coming. The export contains no further reply from Frank after his first two messages. A separate Apple message from Frank that day describes a plan involving Minerd. Neither source establishes a completed meeting.",
+      "event_date": "2020-09-21",
+      "report_date": null,
       "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
-        },
-        {
-          "term": "person-drew",
-          "role": "mentioned"
-        },
         {
           "term": "person-emaly-minerd",
           "role": "subject"
         },
         {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
           "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
           "role": "context"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-bff249b6dacc6c0c67032a03",
-          "label": "Legacy WikiBrain article · section 11",
+          "id": "cite-f8a247498594c9bb6ac10ea3",
+          "label": "Original Facebook Messenger export, September 21, 2020",
           "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-ef6099c0b089fe7cdc6dd3d9",
-      "title": "What the three chapters show",
-      "text": "Read together, the Emaly thread is a single thesis tested three times: a woman\noffers Dan a non-sexual connection; he cannot metabolize it and routes\neverything back to the deal. In Chapter 1 she articulates the rule and leaves.\nIn Chapter 2 she offers her body (the nudes) and gets blocked. In Chapter 3 she\noffers patience and gets silence. The through-line is the [[[Source reference]\nconcentration]] principle in miniature — every relationship Dan maintains is\neither a supply channel or a sexual one; the \"friend who isn't a hookup\" slot\nstays empty by design, not by accident. Emaly is unusual only because she\nsaid the quiet part out loud and survived long enough to be proven right.",
-      "tags": [
-        {
-          "term": "person-emaly-minerd",
-          "role": "subject"
         },
         {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-4ed853d161d5f1671f72488b",
-          "label": "Legacy WikiBrain article · section 12",
-          "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-619532623443f2997e65942b",
-      "title": "Master timeline",
-      "text": "| Date | Chapter | Event (corpus-sourced) |\n|------|---------|------------------------|\n| 2018-09-02 | 1 | First message in the thread (handle +172****5006) |\n| 2018-10-26 | 1 | First money trace: Cash App \"Emaly Minerd just accepted the $50 payment\" |\n| 2018-11-27 | 1 | In-person drop at 155 Virginia Ave; Emaly: \"you are a nice guy, and dare I even say sweet\" |\n| 2018-11-28 | 1 | Arrangement narrated in full (\"$3000 to be a plaything for Annie\"); Emaly reads Annie's \"vibe\" as off |\n| 2018-11-29 | 1 | High-school origin named: \"sitting in music class with you... you were the first one out, like lightning\" |\n| 2018-12-06 | 1 | Emaly draws the line: \"I won't be the kinky pawn\"; offers friendship only |\n| 2019-01-07 | 1 | Month silence breaks; Dan: no room for \"friends who aren't hookups\" |\n| 2019-01-27 | 1 | The fight: \"stamp notes\" book insult; \"you'll probably be dead in the next 15 years\"; \"what's one harmless fuck\" |\n| 2019-08-02 | 2 | Revival: \"subs from emaly\"; Cash App \"$25 requested\"; Google Photos album shared |\n| 2019-08-04 | 2 | Dan to a friend: \"emaly sent me noodz and they were so bad that i literally didn't respond and blocked her\" |\n| 2020-09-21 | 3 | Facebook coda: Emaly waits 4 hrs (\"You're blowing me off again\"); Dan \"selling some bars to emaly minerd\" |",
-      "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
-        },
-        {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-be52b4c4db7dcc5ef760c6ce",
-          "label": "Legacy WikiBrain article · section 13",
+          "id": "cite-e81b557ff24ff591844c2aed",
+          "label": "Apple Messages corpus, September 21, 2020",
           "excerpt": null
         }
       ]
     },
     {
       "id": "record-99015442eaa994c626064f60",
-      "title": "Corpus Dimensions",
-      "text": "| Metric | Value |\n|--------|-------|\n| Chapter 1 messages | 613 (Sep 2 2018 – Jan 27 2019) |\n| Handles | +172****5006 (iMessage/SMS); Emaly Minerd (Facebook Messenger) |\n| Chapter 2 | Aug 2–12, 2019 — Cash App $25 request, Google Photos album, block |\n| Chapter 3 | Sep 21, 2020 — Facebook Messenger; \"selling some bars to emaly minerd\" same day |\n| Direction caveat | The Jan 27 2019 export marks Dan's rows \"Sent\" with no handle (the known sender-side quirk); Emaly's rows are correctly \"Received\" from +172****5006. Read as two-way. |",
+      "title": "What the sources cover",
+      "text": "The Apple Messages spreadsheet contains 807 attributable rows from September 2, 2018, to August 2, 2019. Of these, 613 are incoming and 194 are outgoing. The September-to-January period accounts for 806 rows. The earlier article used the incoming count as the thread total. Some outgoing messages lack a chat identifier, so the count is a lower bound and adjacent replies are used only where their context supports attribution. Dates in this article use Eastern time. The Apple export stores timestamps in UTC.\n\nThe Instagram and Messenger records and the payment notices cover separate channels. Four copies of the Messenger HTML in the recovered archive are byte-identical and represent one export. Those records can establish when a message or notice was sent. They cannot settle what happened outside the captured conversations or whether the two were in touch after September 2020.",
+      "event_date": null,
+      "report_date": null,
       "tags": [
         {
           "term": "person-emaly-minerd",
           "role": "subject"
         },
         {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
           "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
           "role": "context"
         }
       ],
       "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
       "citations": [
         {
-          "id": "cite-ac2ab6bf4c9e3f79117f283d",
-          "label": "Legacy WikiBrain article · section 14",
+          "id": "cite-bb244173ce9fa5343aa3cca4",
+          "label": "Apple Messages backing spreadsheet and WikiBrain thread-count review",
           "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-4e177b14a7d656b26672a2b8",
-      "title": "MBTI — stringent instrument run (2026-11-07)",
-      "text": "**Result: ENTX — confidence: LOW. The J/P letter is OMITTED.**\n\nEvidence: 807 messages in the held corpus, 613 of them inbound from Emaly\n(`[Source reference] corrects this page's 613-as-total figure), September 2018 –\nAugust 2019, plus a September 2020 Facebook coda whose body is not held;\ncore quotes verified verbatim (`[Source reference]).\n\n- **E — called.** (1) A pursuit-and-initiation pattern across all three\n  chapters: she re-opens contact after the January 2019 collapse (August\n  2019) and again in September 2020 (*\"You're blowing me off again\"* — after\n  waiting four hours). (2) A high-disclosure expressive style — unguarded\n  late-night disclosures, and desire stated flatly (*\"I adore sex...\"*,\n  January 28, 2019, verified).\n- **N — called.** (1) Structural modelling of the situation she was in: she\n  interrogates the arrangement's mechanics back at Dan — whether it requires\n  Annie to keep sleeping with other men for him to feel as he does — one of\n  the only outside voices in the corpus to name the system she was inside.\n  (2) She coins the governing metaphor for her own position (*\"I won't be\n  the kinky pawn\"*) and is a long-form writer — her book and its attempted\n  publishing deal.\n- **T — called, on decision procedure.** (1) A boundary drawn as a stated\n  principle and then kept: the December 6, 2018 line, the friendship-only\n  offer, the exit when the terms were pressed anyway. (2) Confrontation by\n  consequence-prognosis rather than emotional appeal (*\"you'll probably be\n  dead in the next 15 years\"*). Counter-current, stated: open warmth —\n  *\"a nice guy, and dare I even say sweet\"* — the call rests on how she\n  decides, not on how warmly she feels.\n- **J/P — OMITTED, conflicted.** The line-drawing and the exit lean J;\n  returning twice after final exits leans P; neither dominates on two\n  classes.\n\n\n*Method and full registry: Personality Profile Results — the registry page states the instrument, every result, and every omission in one place. Run date: 2026-11-07.*",
-      "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
         },
         {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "person-the-unnamed-man",
-          "role": "mentioned"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-c0872347c289235e89dcbcd4",
-          "label": "Legacy WikiBrain article · section 15",
+          "id": "cite-6c48c918f77e0df4d31410ff",
+          "label": "Instagram and Facebook Messenger exports",
           "excerpt": null
-        }
-      ]
-    },
-    {
-      "id": "record-1a18920c7017eda74cf50e04",
-      "title": "Gaps",
-      "text": "- The fate of her book (\"stamp notes\"), her relationship with Derek, and her\n  son are unknown past January 2019.\n- Whether the September 21, 2020 Facebook thread ever got a reply from Dan is\n  undocumented in the captured export (the \"selling some bars\" line to Annie is\n  the only same-day trace on his side).\n- No contact after September 2020 appears in the corpus.\n- The August 2019 \"noods\" and the blocked contact are known only from Dan's\n  side (his message to a third party and the un-answered Cash App requests);\n  Emaly's own words from that revival are not in the captured record.",
-      "tags": [
-        {
-          "term": "person-annie",
-          "role": "mentioned"
         },
         {
-          "term": "person-emaly-minerd",
-          "role": "subject"
-        },
-        {
-          "term": "topic-addiction-recovery",
-          "role": "context"
-        },
-        {
-          "term": "topic-mental-health",
-          "role": "context"
-        },
-        {
-          "term": "topic-relationships",
-          "role": "context"
-        },
-        {
-          "term": "topic-uniontown-era",
-          "role": "context"
-        }
-      ],
-      "coverage": "partial",
-      "event_date": null,
-      "report_date": null,
-      "citations": [
-        {
-          "id": "cite-005daba607a8a1a1fbd5fc7b",
-          "label": "Legacy WikiBrain article · section 16",
+          "id": "cite-7e55a77d3bd843fb2ccf04f0",
+          "label": "Cash App receipts and reminders",
           "excerpt": null
         }
       ]

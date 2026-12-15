@@ -82,11 +82,13 @@ class PublicReleaseTest(unittest.TestCase):
 
     def test_public_validator_rejects_internal_fields_and_restricted_values(self):
         release = example()
-        for forbidden in ("(555) 123-4567", "88 Orchard Lane", "/workspace/archive", "RAWLOGS"):
+        for forbidden in ("/workspace/archive", "RAWLOGS", "https://example.test/archive"):
             changed = copy.deepcopy(release)
             changed["records"][0]["text"] = forbidden
             with self.subTest(forbidden=forbidden), self.assertRaises(ValueError):
                 validate(changed)
+        release["records"][0]["text"] = "At 88 Orchard Lane, call (555) 123-4567."
+        validate(release)
         release["records"][0]["citations"][0]["raw_path"] = "hidden/report.md"
         with self.assertRaises(ValueError):
             validate(release)

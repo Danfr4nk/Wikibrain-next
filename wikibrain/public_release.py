@@ -7,10 +7,6 @@ from datetime import date
 from .classification import identifier, term_directory, validate_tags
 from .entries import fingerprint
 
-PHONE = re.compile(r"(?:\+?\d[ .(-]*)?(?:\(?\d{3}\)?[ .-]*)\d{3}[ .-]*\d{4}(?!\d)")
-ADDRESS = re.compile(r"\b\d{1,6}\s+(?:[A-Za-z0-9.’'-]+\s+){1,5}"
-                     r"(?:street|st\.?|avenue|ave\.?|road|rd\.?|drive|dr\.?|lane|ln\.?|"
-                     r"boulevard|blvd\.?|court|ct\.?|place|pl\.?)\b", re.I)
 FORBIDDEN = re.compile(r"(?i)\b(?:CUMTHREAD3|RAWLOGS)\b|\.private[/\\]|(?:https?://|file://|/workspace/)")
 COVERAGE = {"partial", "complete", "provisional"}
 
@@ -25,8 +21,8 @@ def public_text(value, *, optional=False):
         return
     if not isinstance(value, str) or not value.strip():
         raise ValueError("Public text must be nonempty")
-    if any(pattern.search(value) for pattern in (PHONE, ADDRESS, FORBIDDEN)):
-        raise ValueError("Public release contains a phone, address, raw locator, or excluded material")
+    if FORBIDDEN.search(value):
+        raise ValueError("Public release contains an archive locator or excluded material")
 
 
 def approved_date(value):

@@ -19,28 +19,9 @@ from .entries import entry_view
 from .intake import EXCLUDED, database
 from .legacy_migration import safe_slug
 from .project_public import Preview, replace_json
-from .public_release import ADDRESS, FORBIDDEN, PHONE, validate
+from .public_release import FORBIDDEN, read, validate
 
 
-ADDRESS_LINE = re.compile(
-    r"(?im)^.*\b(?:home address|street address|mailing address|lives? (?:at|on)|(?:apt|suite|unit)\.?\s*\d+)\b"
-    r"(?=[^\n]*(?:\d{2,}|\b(?:apartment|postal|zip)\b))[^\n]*"
-)
-NUMBERED_STREET = re.compile(
-    r"\b\d{1,6}[a-z]?\s+(?:(?:[\w.'’-]+\s+){0,6})"
-    r"(?:terrace|ter|circle|cir|highway|hwy|parkway|pkwy|way|trail|trl|crescent|cres|"
-    r"alley|aly|walk|loop|row|square|sq|plaza|plz|crossing|xing|heights|hts|center|ctr|"
-    r"st|rd|ave|blvd|dr|ln|ct|pl)(?:\.|\b)(?:[ ,]+(?:apt\.?|unit|#)\s*[\da-z-]+)?",
-    re.I,
-)
-POSTAL = re.compile(r"(?im)^.*\b(?:AK|AL|AR|AZ|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|IN|KS|KY|LA|"
-                    r"MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|OR|PA|RI|SC|SD|"
-                    r"TN|TX|UT|VA|VT|WA|WI|WV|WY)\s+\d{5}(?:-\d{4})?\b.*$")
-PHONE_EXTRA = re.compile(
-    r"(?<![\w\d])(?:\+\d{1,3}(?:[  .()-]+\d{1,5}){2,5}|\d{3}[-.]\d{4})(?![\w\d])"
-)
-PHONE_LINE = re.compile(r"(?im)^[^\n]*(?:\b(?:phone|cell|mobile|tel)(?: number)?\s*[:=]|\bmy number is\s+)[^\n]*\d[^\n]*$")
-EMAIL = re.compile(r"(?i)\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b")
 LOCATOR = re.compile(
     r"(?i)(?:https?://|ftp://|file://|mailto:|www\.)[^\s<>\])]+|"
     r"(?<![\w/])(?:/workspace/|\.private[/\\]|(?:\.\.?/)*(?:raw|wiki|kb|legacy|objects)/)[^\s<>\])]+"
@@ -48,18 +29,14 @@ LOCATOR = re.compile(
 MARKDOWN_LINK = re.compile(r"!?\[([^\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)")
 WIKILINK = re.compile(r"!?\[\[([^\]\n]+)\]\]")
 HTML_ELEMENT = re.compile(r"(?s)<!--.*?-->|<[^<>\n]*>")
-QUOTE_BLOCK = re.compile(r"(?m)(?:^ {0,3}>[^\n]*(?:\n|$))+")
-SOURCE_BLOCK = re.compile(r"(?i)^(?:raw (?:source|log|data|text)|transcript|source (?:text|transcript|log)|"
-                          r"full (?:transcript|text|conversation|messages)|verbatim(?: .*)?)(?:\s|$)")
-QUOTE = re.compile(r'“[^”\n]+”|"[^"\n]+"')
 REDACTED = "[Redacted]"
-MASKED_SOURCE = "Original source material is held in the private archive."
+ARCHIVE_REFERENCE = "[Source reference]"
 MASKED_TEXT = "Private details were removed from this section."
 
 
 def normalized_prose(value):
     value = unicodedata.normalize("NFKC", html.unescape(value))
-    # Ignore formatting controls when checking spelling and addresses.
+    # Ignore formatting controls when checking protected words and locators.
     return "".join(char for char in value if unicodedata.category(char) != "Cf")
 
 
@@ -77,35 +54,23 @@ class Redactor:
         self.protected = protected_pattern([*names, "Bop"])
         self.redactions = Counter()
 
-    def clean(self, text, *, narrative=False):
+    def clean(self, text):
         text = normalized_prose(text)
         text = MARKDOWN_LINK.sub(lambda m: m[1], text)
         text = WIKILINK.sub(lambda m: m[1].split("|", 1)[-1], text)
         text = HTML_ELEMENT.sub("", text)
-        if narrative:
-            text = QUOTE_BLOCK.sub(self.bound_quote, text)
-            text = QUOTE.sub(self.bound_quote, text)
         for label, pattern in (
             ("locators", LOCATOR), ("source_exclusions", EXCLUDED),
-            ("address_lines", ADDRESS_LINE), ("postal_addresses", POSTAL),
-            ("addresses", ADDRESS), ("other_streets", NUMBERED_STREET),
-            ("phone_lines", PHONE_LINE), ("phones", PHONE), ("other_phones", PHONE_EXTRA),
-            ("emails", EMAIL), ("protected_names", self.protected), ("release_guards", FORBIDDEN),
+            ("protected_names", self.protected), ("release_guards", FORBIDDEN),
         ):
-            text, count = pattern.subn(REDACTED, text)
+            replacement = REDACTED if label == "protected_names" else ARCHIVE_REFERENCE
+            text, count = pattern.subn(replacement, text)
             self.redactions[label] += count
         return text.strip()
 
-    def bound_quote(self, match):
-        quote = match[0]
-        if len(quote) <= 320:
-            return quote
-        self.redactions["long_quotations"] += 1
-        return quote[:280].rstrip() + " … [Excerpt shortened]" + ("\n" if quote.endswith("\n") else "")
-
     def safe_label(self, text):
         clean = self.clean(text)
-        return clean if clean and REDACTED not in clean else None
+        return clean if clean and REDACTED not in clean and ARCHIVE_REFERENCE not in clean else None
 
 
 class Terms:
@@ -165,20 +130,18 @@ def article_specs(db):
         yield view, records, metadata
 
 
-def source_narrative(detail, kind, clean):
-    title = detail["heading"]
-    if kind == "chat" or SOURCE_BLOCK.match(title):
-        return MASKED_SOURCE
+def source_narrative(detail, clean):
     text = detail["text"]
     first, _, rest = text.partition("\n")
     if re.match(r"^ {0,3}#{1,6}\s", first):
         text = rest
-    text = clean(text, narrative=True)
+    text = clean(text)
     return text if re.search(r"\w", text) else MASKED_TEXT
 
 
-def make_plan(db, publisher, redactor, seeded_terms):
+def make_plan(db, publisher, redactor, seeded_terms, previous):
     articles = list(article_specs(db))
+    prior_slugs = {tuple(article["records"]): article["slug"] for article in previous["articles"]}
     taxonomy = Terms(redactor)
     for seed in seeded_terms:
         taxonomy.add(seed["kind"], seed["label"], seed["aliases"])
@@ -194,10 +157,6 @@ def make_plan(db, publisher, redactor, seeded_terms):
     for view, rows, metadata in articles:
         entry = view["id"]
         title = redactor.safe_label(view["title"])
-        slug = entry
-        if not title or not redactor.safe_label(entry.replace("-", " ")):
-            slug = publisher.opaque("entry", entry)
-        slugs[entry] = slug
         topics = {taxonomy.add("topic", tag.replace("-", " ")) for tag in strings(metadata.get("tags"))}
         topics.discard(None)
         event = taxonomy.add("event", title) if title and view["kind"] == "event" else None
@@ -211,7 +170,7 @@ def make_plan(db, publisher, redactor, seeded_terms):
             detail = row["packet"]["detail"]
             heading = redactor.safe_label(detail["heading"]) or "Article section"
             # Front matter can contain private locators, authorship notes, and internal tags.
-            body = (source_narrative(detail, view["kind"], redactor.clean) if detail["format"] != "metadata"
+            body = (source_narrative(detail, redactor.clean) if detail["format"] != "metadata"
                     else MASKED_TEXT)
             tags = {(topic, "context") for topic in topics}
             for person in taxonomy.match_people(heading + " " + body, names):
@@ -230,6 +189,11 @@ def make_plan(db, publisher, redactor, seeded_terms):
                                    "label": f"Legacy WikiBrain article · section {len(keys) + 1}", "excerpt": None}]}
             parts[key] = part
             keys.append(key)
+        prior = prior_slugs.get(tuple(publisher.opaque("record", key) for key in keys))
+        slug = prior if prior and redactor.safe_label(prior.replace("-", " ")) else entry
+        if not redactor.safe_label(slug.replace("-", " ")):
+            slug = publisher.opaque("entry", entry)
+        slugs[entry] = slug
         specs.append({"entry": entry, "revision": view["revision"], "title": title or "Private identity", "records": keys})
     used = {tag["term"] for part in parts.values() for tag in part["tags"]}
     return {"terms": [term for key, term in sorted(taxonomy.terms.items()) if key in used],
@@ -252,6 +216,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--terms", type=Path)
+    parser.add_argument("--previous", type=Path, help="Current release whose article URLs should be retained")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     os.umask(0o077)
@@ -260,6 +225,7 @@ def main():
             or (not args.dry_run and not names)):
         parser.error("Set WIKIBRAIN_BLOCKED_NAMES to the approved JSON list of terms to filter")
     seeds = json.loads(args.terms.read_text())["terms"] if args.terms else []
+    previous = read(args.previous)[0] if args.previous else {"articles": []}
     redactor = Redactor(names)
     key_path = args.state / "publication-identifier-key"
     ledger_path = args.state / "publication-ledger.json"
@@ -271,7 +237,7 @@ def main():
         ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {}
         with closing(database(args.state)) as db:
             publisher = Preview(args.state, db, {"identifier_key": key, "blocked_terms": [*names, "Bop"]}, ledger)
-            plan, slugs = make_plan(db, publisher, redactor, seeds)
+            plan, slugs = make_plan(db, publisher, redactor, seeds, previous)
             release = publisher.compile(plan, public_slugs=slugs)
         snapshot = verify_projection(release, redactor.protected)
         if not args.dry_run:

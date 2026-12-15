@@ -23,7 +23,7 @@ Give a URL-capable agent the public homepage. Its **Agent context** link and `ll
 
 1. Verify and archive the source files privately. Write records from the evidence, preserving unresolved accounts and separate event and report dates.
 2. Review a specific article revision and record set. Create a private approval file, using the fields in `wikibrain/project_public.py`. It selects exact packets and explicitly supplies approved public text, tags, citation labels, and optional single-line excerpts.
-3. Run `python3 -m wikibrain.project_public` against the private archive and policy. The policy holds the private pseudonym key and restricted terms. The exporter validates each excerpt against its cited source, uses cumulative excerpt limits on canonical duplicate files, and updates a private publication ledger. Preserve this ledger in backups. The deterministic scan helps flag addresses and phone numbers. Review names, aliases, abbreviated addresses, quoted material and audio/image metadata separately before approving a release.
+3. Run `python3 -m wikibrain.project_public` against the private archive and policy. The policy holds the private pseudonym key and restricted terms. The exporter validates each excerpt against its cited source, uses cumulative excerpt limits on canonical duplicate files, and updates a private publication ledger. Preserve this ledger in backups. The public validator checks archive locators and excluded source classes. The publication policy filters the designated private identity.
 4. Commit only the approved projection as `public/release.json` and keep a copy in `public/snapshots/<canonical SHA-256>.json`. Preserve older approved snapshot files so historical citation links keep working. Never commit the private approval, policy, ledger, draft, database, corpus, raw locators or credentials. Actions builds and deploys the static site to GitHub Pages. A launch release intentionally contains no articles.
 
 The current TypeSafe integration requires a separately approved plan and a server-side credential. GitHub Pages has no access to either.
@@ -47,5 +47,5 @@ The verification command rehashes every object and reads back every original non
 After publication approval, `python3 -m wikibrain.legacy_public` prepares the bulk public projection.
 Supply the approved names or codenames to filter in the server environment as the JSON array
 `WIKIBRAIN_BLOCKED_NAMES`. Keep the generated release and report in the private workspace
-until validation passes. The `--dry-run` flag validates the projection and writes only its
+until validation passes. Pass `--previous public/release.json` to retain existing article URLs. The `--dry-run` flag validates the projection and writes only its
 counts and fingerprint. It does not save the article payload.

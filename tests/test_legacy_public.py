@@ -4,7 +4,7 @@ from wikibrain.legacy_public import Redactor, Terms
 
 
 class LegacyPublicTest(unittest.TestCase):
-    def test_sanitizer_preserves_editorial_prose_and_removes_private_values(self):
+    def test_sanitizer_preserves_editorial_prose_and_filters_only_the_protected_identity_and_archive_locator(self):
         redact = Redactor(["Example Privateperson", "Other Alias"])
         text = ('Example **Privateperson** met her on Tuesday.\n'
                 'Call (202) 555-0184 or mail test@example.com.\n'
@@ -12,15 +12,16 @@ class LegacyPublicTest(unittest.TestCase):
                 'Read [this note](https://example.com/raw/message.md).\n'
                 '”Short text” is preserved.\n'
                 '“' + 'long text ' * 50 + '”')
-        rendered = redact.clean(text, narrative=True)
+        rendered = redact.clean(text)
         self.assertNotIn("Privateperson", rendered)
-        self.assertNotIn("555-0184", rendered)
-        self.assertNotIn("Fictional Avenue", rendered)
-        self.assertNotIn("example.com", rendered)
+        self.assertIn("555-0184", rendered)
+        self.assertIn("120 Fictional Avenue", rendered)
+        self.assertIn("test@example.com", rendered)
+        self.assertNotIn("https://example.com/raw/message.md", rendered)
         self.assertIn("met her on Tuesday", rendered)
         self.assertIn("Read this note", rendered)
         self.assertIn("Short text", rendered)
-        self.assertIn("[Excerpt shortened]", rendered)
+        self.assertIn("“" + "long text " * 50 + "”", rendered)
 
     def test_term_resolution_preserves_aliases_and_avoids_ambiguous_assignments(self):
         terms = Terms(Redactor(["Example Privateperson"]))
